@@ -127,6 +127,7 @@ details.pcard summary{cursor:pointer;font-weight:600;font-size:15px}
 .lbr{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:0 0 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
 .lbr.me{border-color:var(--acc)}
 .lbr .n{flex:none;width:30px;text-align:center;font-weight:800}
+.lbr .lbg{font-style:normal;margin-right:5px}
 .lbr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .lbr span{flex:none;font-weight:800;font-variant-numeric:tabular-nums}
 #lbnm{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;margin:8px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -238,7 +239,7 @@ details.pcard summary{cursor:pointer;font-weight:600;font-size:15px}
   </section>
 </div>
 <div id="toast" role="status"></div>
-<script src="wallet.js"></script>
+<script src="wallet.js"></script><script src="invite.js"></script>
 <script>
 const KEY='mine_v1';
 const W=[{n:'Шахтёр',b:15,r:.4},{n:'Бур',b:150,r:3},{n:'Вагонетка',b:1800,r:18},{n:'Экскаватор',b:24000,r:110},{n:'Лифт в глубину',b:360000,r:700},{n:'Плазменный бур',b:5.5e6,r:4500},{n:'Подземный завод',b:9e7,r:30000},{n:'Кристальный реактор',b:1.6e9,r:210000},{n:'Центр ядра',b:3e10,r:1.5e6},{n:'Портал недр',b:7e11,r:1.1e7}];
@@ -528,6 +529,7 @@ const fd=n=>(n<1e6?Math.floor(n).toLocaleString('ru-RU'):fmt(n))+' м';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const api=(a,o)=>fetch('/api/mrank?a='+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(r=>r.json().then(j=>{if(!r.ok)throw j;return j},()=>{throw{}}));
 const msg=e=>{const x=e&&e.error;return x==='name'?'Этот ник не подходит: нужны 2–14 букв или цифр, без ругательств':x==='slow'?'Подожди полминуты и попробуй снова':x==='ip'?'С этого адреса сегодня вошло слишком много новых игроков, попробуй завтра':x==='banned'?'Запись в рейтинг для тебя закрыта':x==='forbidden'?'Этот игрок уже зарегистрирован на другом устройстве':'Сервер недоступен, попробуй позже'};
+const bdg=g=>{const f=window.Friends,t=f&&g>=1&&g<=f.titles.length?f.titles[g-1]:null;return t?'<i class="lbg" role="img" aria-label="Звание: '+esc(t[1])+'" title="'+esc(t[1])+'">'+t[0]+'</i>':''};
 function draw(){
   $('lbform').hidden=!!L.nm;
   let me='';
@@ -540,13 +542,13 @@ function draw(){
   else if(!top&&!seen)h='<p class="pd">Таблица загрузится, когда ты пролистаешь сюда.</p>';
   else if(!top)h='<p class="pd">Загружаю…</p>';
   else if(!top.top.length)h='<p class="pd">Пока никого нет. Стань первым!</p>';
-  else{h=top.top.map((x,i)=>'<div class="lbr'+(x.m?' me':'')+'"><div class="n">'+(['🥇','🥈','🥉'][i]||(i+1))+'</div><b>'+esc(x.n)+'</b><span>'+fd(x.s)+'</span></div>').join('');
+  else{h=top.top.map((x,i)=>'<div class="lbr'+(x.m?' me':'')+'"><div class="n">'+(['🥇','🥈','🥉'][i]||(i+1))+'</div><b>'+bdg(x.g)+esc(x.n)+'</b><span>'+fd(x.s)+'</span></div>').join('');
     if(top.total>top.top.length)h+='<p class="pd">Всего игроков в рейтинге: '+top.total+'</p>'}
   $('lblist').innerHTML=h}
 function load(){
   if(busy)return;busy=true;seen=true;if(!top)draw();
   api('top',L.id?{pid:L.id}:{}).then(j=>{top=j;if(j.me)rs=Math.max(rs,j.me.s)}).catch(()=>{if(!top||top==='err')top='err'}).then(()=>{busy=false;draw()})}
-const send=nm=>{const o={pid:L.id,k:L.k,score:dep()};if(nm)o.name=nm;return api('set',o).then(j=>{rs=j.s;cut=!!j.l;return j})};
+const send=nm=>{const o={pid:L.id,k:L.k,score:dep()};if(nm)o.name=nm;if(window.Friends&&Friends.tier())o.bg=Friends.tier();return api('set',o).then(j=>{rs=j.s;cut=!!j.l;return j})};
 function join(){
   const nm=$('lbnm').value.trim().replace(/\s+/g,' ');
   if(!NMR.test(nm)){toast('Ник: 2–14 букв или цифр, можно пробел, дефис и подчёркивание');return}

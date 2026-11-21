@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo:start-->
+<title>Друзья Игротеки: приглашай и получай бонусы в играх</title>
+<meta name="description" content="Приглашай друзей в «Игротеку»: друг получает подарок в каждой игре, а ты открываешь ступени с бонусами и званиями. Награды только игровые, без денег.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://shahta-peach.vercel.app/friends.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Игротека">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://shahta-peach.vercel.app/friends.html">
+<meta property="og:title" content="Друзья Игротеки: приглашай и получай бонусы в играх">
+<meta property="og:description" content="Приглашай друзей в «Игротеку»: друг получает подарок в каждой игре, а ты открываешь ступени с бонусами и званиями. Награды только игровые, без денег.">
+<meta property="og:image" content="https://shahta-peach.vercel.app/og-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Друзья Игротеки: бонусы за приглашения">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Друзья Игротеки: приглашай и получай бонусы в играх">
+<meta name="twitter:description" content="Приглашай друзей в «Игротеку»: друг получает подарок в каждой игре, а ты открываешь ступени с бонусами и званиями. Награды только игровые, без денег.">
+<meta name="twitter:image" content="https://shahta-peach.vercel.app/og-home.jpg">
+<meta name="twitter:image:alt" content="Друзья Игротеки: бонусы за приглашения">
+<meta name="theme-color" content="#f3f5fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0c18" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!--seo:end-->
+<style>
+:root{--bg:#e6ebf1;--card:#fff;--ink:#1d2430;--mute:#5d6878;--line:#d3d9e2;--acc:#0b7a5b;--accink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#161a23;--card:#212735;--ink:#e8ecf3;--mute:#9aa5b6;--line:#303849;--acc:#3dd6a8;--accink:#0d1b16}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--acc)}h1{font-size:28px;line-height:1.25;margin:16px 0 8px}h2{font-size:20px;margin:28px 0 8px}
+p,li{font-size:16px}ul,ol{padding-left:22px}.meta{color:var(--mute);font-size:14px}.lead{font-size:17px}
+.back{display:inline-block;margin-bottom:4px;font-weight:600;text-decoration:none}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-align:center;line-height:2}
+.foot a{margin:0 6px;font-weight:600;text-decoration:none}
+.frbox{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.doc .frbox h2{margin:0 0 10px}
+#frlink{display:block;width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#frlink:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.frb{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.frb button,.frq a,.frs button{font:600 16px system-ui,sans-serif;min-height:44px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.frb button{flex:1;min-width:130px}
+.frb button.main,.frs button.main{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.frb button:focus-visible,.frq a:focus-visible,.frs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.frb button:disabled,.frs button:disabled{opacity:.6;cursor:default}
+.frq{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}.frq a{flex:1;min-width:100px;font-size:15px}
+.frbar{height:12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:8px 0}
+.frbar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .4s}
+@media (prefers-reduced-motion:reduce){.frbar i{transition:none}}
+.frn{font-size:22px;font-weight:800;margin:0}
+.frl{list-style:none;padding:0;margin:8px 0}
+.frs{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.frs.open{border-color:var(--acc)}.frs.done{opacity:.85}
+.fre{flex:none;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:26px;border-radius:12px;background:var(--bg)}
+.frt{flex:1;min-width:0}.frt b{display:block;font-size:16px}.frt span{display:block;font-size:14px;color:var(--mute);line-height:1.45}
+.fra{flex:none;text-align:right;font-size:14px;font-weight:700;color:var(--mute)}
+.frs.done .fra{color:var(--acc)}
+.frs button{min-height:40px;padding:8px 12px}
+#frinv{background:var(--card);border:1.5px solid var(--acc);border-radius:14px;padding:10px 14px}
+@media (max-width:420px){.frs{flex-wrap:wrap}.fra{width:100%;text-align:left;padding-left:54px}}
+</style>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://shahta-peach.vercel.app/friends.html#page","url":"https://shahta-peach.vercel.app/friends.html","name":"Друзья Игротеки: приглашай и получай бонусы в играх","description":"Приглашай друзей в «Игротеку»: друг получает подарок в каждой игре, а ты открываешь ступени с бонусами и званиями. Награды только игровые, без денег.","inLanguage":"ru","isPartOf":{"@id":"https://shahta-peach.vercel.app/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://shahta-peach.vercel.app/"},{"@type":"ListItem","position":2,"name":"Друзья Игротеки","item":"https://shahta-peach.vercel.app/friends.html"}]}]}</script>
+</head>
+<body class="ig ig-doc">
+<noscript><nav style="padding:14px"><a href="games.html">Все игры</a> · <a href="about.html">О проекте</a> · <a href="privacy.html">Политика конфиденциальности</a></nav></noscript>
+<main class="doc">
+<a class="back" href="/">← На главную</a>
+<h1>🤝 Друзья Игротеки</h1>
+<p class="lead">Зови друзей играть. Они получают подарок в каждой игре сразу, а ты открываешь ступени с бонусами и званиями. Награды только игровые, денег здесь нет.</p>
+
+<section class="frbox" aria-labelledby="frh1">
+<h2 id="frh1">Твоя ссылка</h2>
+<input id="frlink" readonly placeholder="Готовлю ссылку…" aria-label="Твоя ссылка для друзей">
+<div class="frb">
+<button id="frcopy" type="button">Копировать</button>
+<button id="frshare" type="button" class="main">Поделиться</button>
+</div>
+<div class="frq" aria-label="Отправить в мессенджер">
+<a id="frtg" href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+<a id="frwa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+<a id="frvk" href="#" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+</div>
+<p class="meta" style="margin:10px 0 0">Ссылка ведёт на главную Игротеки и подходит для всех игр сразу.</p>
+</section>
+
+<p id="frinv" hidden></p>
+
+<section class="frbox" aria-labelledby="frh2">
+<h2 id="frh2">Твой прогресс</h2>
+<p class="frn" id="frn">Друзей: 0</p>
+<div class="frbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Прогресс до следующей ступени" id="frbar"><i id="frbari"></i></div>
+<p class="meta" id="frnext" style="margin:0" aria-live="polite">Считаю друзей…</p>
+<div class="frb">
+<button id="frall" type="button" class="main" hidden>🎁 Забрать всё</button>
+<button id="frre" type="button">Обновить</button>
+</div>
+</section>
+
+<h2>Ступени наград</h2>
+<ol class="frl" id="frlad"></ol>
+<p class="meta">Подарок в игре считается по правилам обмена кристаллов: в «Шахте» это часы дохода, в «Ферме» монеты по уровню, в «Орде» золото, в «Найди отличия» подсказки. Сами кристаллы 💠 дают только на крупных ступенях. Подарки появляются в играх при следующем заходе или сразу, если игра открыта в другой вкладке.</p>
+
+<h2>Как это работает</h2>
+<ol>
+<li>Отправь другу свою ссылку.</li>
+<li>Друг заходит на сайт впервые и сразу получает подарок в каждой игре.</li>
+<li>Когда друг поиграет около 10 минут, он засчитывается тебе, и счётчик растёт.</li>
+<li>Набери нужное число друзей и нажми «Забрать» на ступени.</li>
+</ol>
+
+<h2>Честные правила</h2>
+<ul>
+<li>Награды только игровые. Деньги не выплачиваются, и платить для участия не нужно.</li>
+<li>Уровень один: засчитываются только те, кого пригласил ты сам. Друзья друзей ничего не дают.</li>
+<li>Друг засчитывается один раз и только если зашёл по ссылке впервые. Тот, кто уже играл, другом не считается.</li>
+<li>С одного адреса в сутки засчитывается ограниченное число новых игроков, а на одного пригласившего есть суточный потолок. Если друг не засчитался сразу, это сработал лимит, он засчитается позже.</li>
+<li>За накрутку (фальшивые «друзья») награды могут быть аннулированы.</li>
+</ul>
+<p>Что мы храним для этой системы, описано в <a href="privacy.html#friends-privacy">политике конфиденциальности</a>. Свой прогресс в играх можно смотреть в <a href="games.html">каталоге игр</a>.</p>
+</main>
+<script src="wallet.js"></script>
+<script src="invite.js"></script>
+<script>
+(function(){
+var F=window.Friends,$=function(i){return document.getElementById(i)},busy=false,loaded=false;
+function fnum(n){return Math.floor(n).toLocaleString('ru-RU')}
+function plural(n,a,b,c){var m=n%100,k=n%10;return m>10&&m<20?c:k===1?a:k>=2&&k<=4?b:c}
+function setLinks(u){
+  $('frlink').value=u;var t=encodeURIComponent('Играю в «Игротеку»: бесплатные игры в браузере. Заходи по моей ссылке, в каждой игре тебя ждёт подарок!'),e=encodeURIComponent(u);
+  $('frtg').href='https://t.me/share/url?url='+e+'&text='+t;
+  $('frwa').href='https://wa.me/?text='+t+'%20'+e;
+  $('frvk').href='https://vk.com/share.php?url='+e+'&title='+encodeURIComponent('Игротека: бесплатные игры')}
+function reward(i){var u=F.units[i],c=F.crystals[i];return 'Подарок в каждой игре «как за '+u+' '+(u===1?'кристалл':plural(u,'кристалл','кристалла','кристаллов'))+'»'+(c?' и 💠 '+c+' на кошелёк':'')}
+function render(){
+  var s=F.state(),n=s.n,steps=F.steps,next=-1,i,claim=0,h='';
+  for(i=0;i<steps.length;i++){if(n<steps[i]&&next<0)next=i;if(n>=steps[i]&&!s.c[i]&&!s.a[i])claim++}
+  $('frn').textContent='Друзей: '+n;
+  var prev=next<0?steps[steps.length-1]:(next?steps[next-1]:0),to=next<0?prev:steps[next],pc=next<0?100:Math.min(100,Math.round((n-prev)/(to-prev)*100));
+  $('frbari').style.width=pc+'%';$('frbar').setAttribute('aria-valuenow',pc);
+  $('frnext').textContent=next<0?'Все ступени пройдены. Спасибо, что зовёшь друзей!':'До ступени «'+F.titles[next][1]+'» осталось '+(to-n)+' '+plural(to-n,'друг','друга','друзей')+'.';
+  $('frall').hidden=!claim;
+  for(i=0;i<steps.length;i++){
+    var done=!!(s.c[i]||s.a[i]),can=!done&&n>=steps[i],cls=done?'frs done':can?'frs open':'frs',act;
+    act=done?'✅ Получено':can?'<button type="button" class="main" data-i="'+i+'">🎁 Забрать</button>':'🔒 нужно '+steps[i]+' '+plural(steps[i],'друг','друга','друзей');
+    h+='<li class="'+cls+'"><div class="fre" aria-hidden="true">'+F.titles[i][0]+'</div><div class="frt"><b>'+F.titles[i][1]+'</b><span>'+steps[i]+' '+plural(steps[i],'друг','друга','друзей')+'. '+reward(i)+'</span></div><div class="fra">'+act+'</div></li>'}
+  $('frlad').innerHTML=h;
+  var inv=$('frinv');
+  if(s.ref){inv.hidden=false;inv.textContent=s.joined?'Тебя пригласил друг, и он уже получил награду за тебя. Твой подарок ждёт в каждой игре.':'Тебя пригласил друг. Сыграй ещё '+Math.max(1,Math.ceil((s.need-s.pt)/60))+' мин, и он получит награду за тебя. Твой подарок ждёт в каждой игре.'}else inv.hidden=true}
+function refresh(){
+  if(busy)return;busy=true;$('frre').disabled=true;
+  F.me().then(function(){loaded=true;render();F.link().then(setLinks).catch(function(){})}).catch(function(e){
+    $('frnext').textContent=e&&e.error==='slow'?'Подожди пару секунд и нажми «Обновить».':'Сервер недоступен: счётчик друзей появится позже. Ссылка при этом работает.'})
+   .then(function(){busy=false;setTimeout(function(){$('frre').disabled=false},2500)})}
+function claim(){
+  $('frall').disabled=true;
+  F.claim().then(function(r){render();F.toast(r.got.length?'🎁 Награды получены: '+r.got.length:'Пока нечего забирать')}).catch(function(e){F.toast(e&&e.error==='slow'?'Подожди пару секунд':'Сервер недоступен, попробуй позже')})
+   .then(function(){$('frall').disabled=false})}
+$('frcopy').addEventListener('click',function(){F.copy()});
+$('frshare').addEventListener('click',function(){F.share()});
+$('frre').addEventListener('click',refresh);
+$('frall').addEventListener('click',claim);
+$('frlad').addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button[data-i]'))claim()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&loaded&&Date.now()-(F.state().me||0)>3e4)refresh()});
+F.link().then(setLinks).catch(function(){});
+render();refresh();
+})();
+</script>
+</body>
+</html>
