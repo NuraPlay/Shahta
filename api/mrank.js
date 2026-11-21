@@ -15,12 +15,13 @@ const BAD=/хуй|хуе|хуя|хуи|пизд|пезд|ебан|ебат|еб�
 // Только ник, глубина и случайный id игрока, никаких денег. Ключи Redis, все с префиксом mrank: (с «Фермой» не пересекаются):
 //   mrank:z      рейтинг: id игрока -> глубина (дробная часть = «кто раньше дошёл», при равенстве выше тот, кто был первым)
 //   mrank:names  ники: id -> ник
+//   mrank:badge  значок звания из «Друзей Игротеки»: id -> 1..7 (только украшение, на результат не влияет; прислать можно любое число из 1..7)
 //   mrank:p:ID   карточка игрока: s = секретный ключ владельца, t = время первого входа (мс)
 //   mrank:r:ID   пауза между записями (30 секунд)
 //   mrank:ip:IP  сколько новых игроков вошло с этого адреса за сутки
 //   mrank:ban    множество id, которым запрещено писать в рейтинг
 // Убрать игрока (читера или плохой ник): в консоли Upstash найди id командой ZREVRANGE mrank:z 0 19 WITHSCORES (места по порядку),
-// ник смотри в HGET mrank:names ID, потом: ZREM mrank:z ID, HDEL mrank:names ID, SADD mrank:ban ID (бан нужен, иначе игра добавит его снова).
+// ник смотри в HGET mrank:names ID, потом: ZREM mrank:z ID, HDEL mrank:names ID, HDEL mrank:badge ID, SADD mrank:ban ID (бан нужен, иначе игра добавит его снова).
 
 // Потолок роста. Глубина после «Новых шахт» растёт очень быстро (почти взрывом), поэтому линейный лимит, как в «Ферме», не подходит.
 // Таблица получена симуляцией самого быстрого бота: 10 и 25 кликов в секунду без перерыва, бонус ×2 всегда включён,
@@ -47,8 +48,8 @@ module.exports=async(req,res)=>{
       if(pid)q.push(['ZREVRANK','mrank:z',pid],['ZSCORE','mrank:z',pid]);
       const [z,total,r,s]=await pipe(q),ids=[],sc=[];
       for(let i=0;i<z.length;i+=2){ids.push(z[i]);sc.push(Math.floor(parseFloat(z[i+1])))}
-      const nm=ids.length?await redis('HMGET','mrank:names',...ids):[];
-      return out(res,200,{top:ids.map((id,i)=>({n:nm[i]||'Шахтёр',s:sc[i],m:id===pid?1:0})),me:r===null||r===undefined?null:{r:+r+1,s:Math.floor(parseFloat(s))},total:+total||0})}
+      const nm=ids.length?await redis('HMGET','mrank:names',...ids):[],bg=ids.length?await redis('HMGET','mrank:badge',...ids):[];
+      return out(res,200,{top:ids.map((id,i)=>({n:nm[i]||'Шахтёр',s:sc[i],m:id===pid?1:0,g:+bg[i]||0})),me:r===null||r===undefined?null:{r:+r+1,s:Math.floor(parseFloat(s))},total:+total||0})}
     if(a==='set'){
       if(!ID.test(b.pid||'')||!KEY.test(b.k||''))return out(res,400,{error:'bad'});
       let nm=null;
@@ -70,6 +71,7 @@ module.exports=async(req,res)=>{
       const old=zs===null?-1:Math.floor(parseFloat(zs)),s=Math.min(want,cap((now-t0)/1000)),w=[];
       if(s>old)w.push(['ZADD','mrank:z',String(s+1-now/1e13),b.pid]); // растёт только вверх; при равенстве раньше дошедший выше
       if(nm)w.push(['HSET','mrank:names',b.pid,nm]);
+      const bd=Math.floor(+b.bg);if(bd>=1&&bd<=7)w.push(['HSET','mrank:badge',b.pid,String(bd)]); // значок звания (украшение)
       if(h[0]!==null&&!h[1])w.push(['HSETNX',P,'t',String(now)]);
       if(w.length)await pipe(w);
       return out(res,200,{s:Math.max(s,old),l:want>s?1:0})} // l=1: результат урезан потолком роста
