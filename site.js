@@ -61,10 +61,10 @@ nav.m{display:flex;gap:4px;margin-left:10px}nav.m a{padding:8px 13px;border-radi
 .mn a{display:block;padding:12px 14px;border-radius:12px;font-weight:500}.mn a:hover{background:var(--glass)}@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.98)}}
 @media(max-width:480px){.in{gap:8px;padding:0 10px}.logo{gap:8px;font-size:15px;white-space:nowrap}.lg{width:32px;height:32px}.rt{gap:6px;flex-shrink:0}.rt .chip{height:38px;padding:0 10px}.ico,.btn.pk{width:38px;height:38px}}
 @media(max-width:370px){.logo{font-size:14px}.lg{width:30px;height:30px}.rt .chip{padding:0 8px}}
-@media(max-width:720px){nav.m{display:none}.mb{display:grid}.btn.pk span{display:none}.btn.pk{padding:0;width:40px;height:40px;justify-content:center;font-size:17px}}
+@media(max-width:1023px){nav.m{display:none}.mb{display:grid}}@media(max-width:720px){.btn.pk span{display:none}.btn.pk{padding:0;width:40px;height:40px;justify-content:center;font-size:17px}}
 .gb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0}
 .bc{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;color:var(--mute)}.bc a:hover{color:var(--acc)}.bc b{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ac{display:flex;gap:6px}.ac button{height:38px;min-width:38px;padding:0 11px;border-radius:11px;background:var(--glass);border:1px solid var(--line);font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s}.ac button:hover{transform:translateY(-2px);border-color:var(--acc)}.ac .on{color:var(--pink);border-color:var(--pink)}.ac span{display:none;font-size:13px;font-weight:600}@media(min-width:640px){.ac span{display:inline}}
+.ac{display:flex;gap:6px}.ac button{height:38px;min-width:38px;padding:0 11px;border-radius:11px;background:var(--glass);border:1px solid var(--line);font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s}.ac button:hover{transform:translateY(-2px);border-color:var(--acc)}.ac .on{color:var(--pink);border-color:var(--pink)}.ac span{display:none;font-size:13px;font-weight:600}.ac b{font-size:13px;font-weight:700}.ac button[hidden]{display:none}@media(min-width:640px){.ac span{display:inline}}
 .tt{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:50;padding:10px 16px;border-radius:12px;background:#141a35;color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:.25s}.tt.on{opacity:1;transform:translate(-50%,0)}
 .wr{max-width:1000px;margin:0 auto;padding:0 clamp(10px,3vw,20px) 6px}.ab{display:grid;gap:14px;grid-template-columns:1.2fr 1fr}@media(max-width:760px){.ab{grid-template-columns:1fr}}
 .pn{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:20px 22px}.pn h2{font:700 18px var(--fd);margin-bottom:10px}.pn p{color:var(--mute);line-height:1.65}.pn ol{padding-left:20px;color:var(--mute);line-height:1.6}.pn li{margin:7px 0}.pn li::marker{color:var(--acc);font-weight:700}
@@ -83,7 +83,7 @@ nav.m{display:flex;gap:4px;margin-left:10px}nav.m a{padding:8px 13px;border-radi
 .go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--acc);font-size:14px}.go b{display:inline-block;transition:transform .25s}.gc:hover .go b{transform:translateX(5px)}
 .sug .art{background:repeating-linear-gradient(135deg,var(--card),var(--card) 12px,var(--glass) 12px,var(--glass) 24px)}.sug .art::before{display:none}
 .tb{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 14px}
-.sb{flex:1 1 260px;display:flex;align-items:center;gap:10px;padding:0 16px;height:50px;border-radius:15px;background:var(--glass);border:1px solid var(--line);transition:.2s}.sb:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px rgba(53,224,176,.2)}
+.sb{flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 16px;height:50px;border-radius:15px;background:var(--glass);border:1px solid var(--line);transition:.2s}.sb:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px rgba(53,224,176,.2)}
 .sb input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--ink);font:500 16px var(--ff)}
 select{height:50px;padding:0 14px;border-radius:15px;background:var(--glass);border:1px solid var(--line);color:var(--ink);font:500 15px var(--ff)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
@@ -103,7 +103,7 @@ const card=(g,big,i)=>{const f=isFav(g.id);return`<article class="gc${big?' big'
 const favWire=r=>r.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b||b.dataset.done)return;const on=tog(b.dataset.fav);b.classList.toggle('on',on);b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',on)});
 // ---- шапка
 function header(){
-  const nav=[['games.html','Все игры'],['news.html','Новости'],['friends.html','Друзья'],['guide.html','Руководство'],['about.html','О проекте']],more=nav.concat([['donate.html','Поддержать автора'],['privacy.html','Конфиденциальность']]);
+  const nav=[['games.html','Все игры'],['tasks.html','Задания'],['news.html','Новости'],['friends.html','Друзья'],['guide.html','Руководство'],['about.html','О проекте']],more=nav.concat([['donate.html','Поддержать автора'],['privacy.html','Конфиденциальность']]);
   const on=u=>{const k=u.split('#')[0].replace('.html','');return k===pid?' class="on" aria-current="page"':(k==='news'&&pid.startsWith('news-')?' class="on"':'')};
   const[h,r]=mk(`<header class="hd" id="hd"><div class="in">${logo}<nav class="m" aria-label="Основная навигация">${nav.map(n=>`<a href="${n[0]}"${on(n[0])}>${n[1]}</a>`).join('')}</nav><div class="rt"><a class="chip" id="wal" href="donate.html" title="Кристаллы" hidden>💠 0</a><a class="ico" href="/#search" aria-label="Поиск игр">🔍</a><a class="btn pk" href="donate.html">💖<span>Поддержать</span></a><button class="ico mb" id="bg" aria-label="Меню" aria-expanded="false">☰</button></div></div><div class="mn" id="mn" hidden>${more.map(n=>`<a href="${n[0]}">${n[1]}</a>`).join('')}</div></header>`);
   const hd=r.getElementById('hd'),bg=r.getElementById('bg'),mn=r.getElementById('mn');
@@ -114,7 +114,7 @@ function header(){
   return h}
 // ---- панель игры над окном
 function gamebar(app){
-  const mw=getComputedStyle(app).maxWidth,[h,r]=mk(`<div class="gb"><nav class="bc" aria-label="Навигация"><a href="games.html">Игры</a><span>›</span><b>${esc(cur.t)}</b></nav><div class="ac"><button id="fv" aria-pressed="false" title="В избранное">♡<span>Избранное</span></button><button id="sh" title="Поделиться">⤴<span>Поделиться</span></button><button id="fs" title="На весь экран">⛶<span>На весь экран</span></button></div></div><div class="tt" id="tt" role="status"></div>`);
+  const mw=getComputedStyle(app).maxWidth,[h,r]=mk(`<div class="gb"><nav class="bc" aria-label="Навигация"><a href="games.html">Игры</a><span>›</span><b>${esc(cur.t)}</b></nav><div class="ac"><button id="dq-chip" hidden aria-haspopup="dialog" aria-expanded="false" title="Ежедневные задания">🎯<b id="dq-n">0/3</b></button><button id="fv" aria-pressed="false" title="В избранное">♡<span>Избранное</span></button><button id="sh" title="Поделиться">⤴<span>Поделиться</span></button><button id="fs" title="На весь экран">⛶<span>На весь экран</span></button></div></div><div class="tt" id="tt" role="status"></div>`);
   h.style.cssText='display:block;margin:6px auto 0;width:calc(100% - 20px);max-width:'+(mw&&mw!=='none'?mw:'640px');
   const $=i=>r.getElementById(i),say=m=>{const t=$('tt');t.textContent=m;t.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>t.classList.remove('on'),2200)};
   const paint=()=>{const f=isFav(cur.id),b=$('fv');b.firstChild.nodeValue=f?'♥':'♡';b.classList.toggle('on',f);b.setAttribute('aria-pressed',f)};paint();
@@ -122,6 +122,8 @@ function gamebar(app){
   $('sh').onclick=()=>{const url=location.origin+location.pathname;if(navigator.share)navigator.share({title:cur.t+' — Игротека',text:cur.s,url}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>say('Ссылка скопирована')).catch(()=>say(url))};
   if(!d.fullscreenEnabled)$('fs').hidden=true;
   $('fs').onclick=()=>{d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen().catch(()=>say('Полный экран недоступен'))};
+  // ежедневные задания: плашка «🎯 1/3» (daily.js есть только на страницах игр с заданиями)
+  const dc=$('dq-chip');if(dc&&window.Daily){const up=v=>{$('dq-n').textContent=v.done+'/3';dc.classList.toggle('on',v.counted);dc.title='Ежедневные задания: выполнено '+v.done+' из 3'};dc.hidden=false;up(Daily.view());Daily.on(up);dc.onclick=()=>Daily.pop(dc)}
   return h}
 // ---- описание, управление и похожие игры под окном
 function about(app){
@@ -130,7 +132,7 @@ function about(app){
   favWire(r);if(app&&app.querySelector('section.info')){const ab=r.querySelector('.ab'),mt=ab&&ab.querySelector('.meta');if(ab){mt?ab.replaceWith(mt):ab.remove()}}return h} // текст об игре уже есть в HTML страницы, дубль не рисуем
 // ---- подвал
 function footer(){
-  const[h]=mk(`<footer class="ft"><div class="fi"><div class="fb">${logo}<p>Бесплатные игры в браузере. Без скачивания и регистрации.</p></div><div><h4>Игры</h4><a href="games.html">Все игры</a>${G.map(g=>`<a href="${g.u}">${esc(g.t)}</a>`).join('')}</div><div><h4>Проект</h4><a href="news.html">Новости</a><a href="about.html">О проекте</a><a href="guide.html">Руководство</a><a href="friends.html">🤝 Друзья и бонусы</a><a href="privacy.html">Политика конфиденциальности</a><a href="mailto:${MAIL}">Контакты</a></div><div><h4>Поддержка</h4><a href="donate.html">💖 Поддержать автора</a><a href="mailto:${MAIL}?subject=${encodeURIComponent('Идея для Игротеки')}">💡 Предложить игру</a></div></div><div class="cp2">© 2026 Игротека. Сделано с любовью к играм.</div></footer>`);
+  const[h]=mk(`<footer class="ft"><div class="fi"><div class="fb">${logo}<p>Бесплатные игры в браузере. Без скачивания и регистрации.</p></div><div><h4>Игры</h4><a href="games.html">Все игры</a>${G.map(g=>`<a href="${g.u}">${esc(g.t)}</a>`).join('')}</div><div><h4>Проект</h4><a href="news.html">Новости</a><a href="about.html">О проекте</a><a href="guide.html">Руководство</a><a href="tasks.html">🎯 Ежедневные задания</a><a href="friends.html">🤝 Друзья и бонусы</a><a href="privacy.html">Политика конфиденциальности</a><a href="mailto:${MAIL}">Контакты</a></div><div><h4>Поддержка</h4><a href="donate.html">💖 Поддержать автора</a><a href="mailto:${MAIL}?subject=${encodeURIComponent('Идея для Игротеки')}">💡 Предложить игру</a></div></div><div class="cp2">© 2026 Игротека. Сделано с любовью к играм.</div></footer>`);
   return h}
 // ---- каталог на главной: поиск, категории, сортировка, избранное, «продолжить»
 function catalog(el){

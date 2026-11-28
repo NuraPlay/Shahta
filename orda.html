@@ -164,7 +164,7 @@ h1{font-size:30px;margin:4px 0 2px;letter-spacing:-.02em}.sub{color:var(--mute);
   <div class="ov" id="ovp" hidden><div class="pn"><h2>Пауза</h2><button class="btn" id="pres">Продолжить</button><button class="btn ghost" id="psnd"></button><button class="btn ghost" id="pmus"></button><button class="btn ghost" id="pquit">Закончить забег</button></div></div>
   <div class="ov" id="ovo" hidden><div class="pn"><h2 id="ot"></h2><div id="os"></div><p style="font-size:14px">Ещё игры: <a href="mine.html" style="color:#3dd6a8">Шахта</a> · <a href="spot.html" style="color:#3dd6a8">Найди отличия</a> · <a href="quiz.html" style="color:#3dd6a8">Викторина</a><br>💖 Нравится «Орда»? <a href="donate.html" style="color:#ff8fb1">Поддержать автора</a> и получить кристаллы 💠</p><button class="btn" id="oagain">Играть ещё раз</button><button class="btn ghost" id="oshare">📣 Поделиться результатом</button><button class="btn ghost" id="omenu">В меню</button></div></div>
 </div>
-<script src="wallet.js"></script><script src="invite.js"></script>
+<script src="wallet.js"></script><script src="invite.js"></script><script src="daily.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -535,7 +535,7 @@ function finishRun(){hud();$('tip').textContent='';const m=T/60,pb={t:SV.best.ti
     const ks=Object.keys(SV.best.daily).sort();while(ks.length>30)delete SV.best.daily[ks.shift()]}
   SV.gold+=earn+bonus;SV.tot.kills+=P.kills;SV.tot.runs++;SV.tot.time+=T;SV.tot.bosses+=P.bosses;SV.tot.coins+=P.coins;
   if(T>SV.best.time){SV.best.time=Math.floor(T);nb.time=pb.t>0}if(P.kills>SV.best.kills){SV.best.kills=P.kills;nb.kills=pb.k>0}if(P.lvl>SV.best.lvl){SV.best.lvl=P.lvl;nb.lvl=pb.l>0}
-  dmFresh();const pg=SV.dm.prog;pg.kills=(pg.kills||0)+P.kills;pg.coins=(pg.coins||0)+P.coins;pg.boss=(pg.boss||0)+P.bosses;pg.time=Math.max(pg.time||0,Math.floor(m));pg.lvl=Math.max(pg.lvl||0,P.lvl);
+  window.Daily&&(Daily.ev('orda.kills',P.kills),T>=30&&Daily.ev('orda.run',1));dmFresh();const pg=SV.dm.prog;pg.kills=(pg.kills||0)+P.kills;pg.coins=(pg.coins||0)+P.coins;pg.boss=(pg.boss||0)+P.bosses;pg.time=Math.max(pg.time||0,Math.floor(m));pg.lvl=Math.max(pg.lvl||0,P.lvl);
   const newAch=[];ACH.forEach((a,i)=>{if(!SV.ach.includes(i)&&a.f()){SV.ach.push(i);SV.gold+=a.r;newAch.push(a.n+' (+'+a.r+')')}});save();
   const row=(a,b,r)=>'<div class="ovs"><span>'+a+'</span><b>'+b+(r?'<span class="rec">РЕКОРД</span>':'')+'</b></div>';
   $('ot').textContent=runDaily?'Вызов дня: '+mod.n:'Забег окончен';

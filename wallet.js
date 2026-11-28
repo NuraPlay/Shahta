@@ -3,7 +3,9 @@
    и открывает окно обмена: Igro.open(id).
    Для будущих покупок «фишек»: if(Igro.spend(20)){ ...включить фишку... }
    Подарки от друзей (invite.js): Igro.gift(id,N) кладёт в очередь подарок «как за N кристаллов» для игры id; он выдаётся сам,
-   когда игра регистрирует обмен через Igro.game. Igro.bonus(n,nonce) добавляет бонусные кристаллы (в отличие от credit не считается покупкой). */
+   когда игра регистрирует обмен через Igro.game. Igro.bonus(n,nonce) добавляет бонусные кристаллы (в отличие от credit не считается покупкой).
+   Igro.gift(id,N,'daily') ставит метку «за задания» (daily.js): в сообщении будет «Награда за задания», а не «от друзей».
+   Igro.flush(id) сразу выдаёт игре id накопленный подарок (для текущей страницы игры; обычно подарок ждёт следующего открытия). */
 (function(){
 'use strict';
 var K='igroteka_pay',GK='igro_gifts',G={},L=[],cur=null;
@@ -27,8 +29,9 @@ function note(t){var o=document.createElement('div');o.setAttribute('role','stat
   document.body.appendChild(o);setTimeout(function(){o.remove()},6000)}
 // выдаём игре накопленный подарок: сначала убираем из очереди, потом начисляем (чтобы не выдать дважды)
 function take(c){var q=gq(),u=+q[c.id]||0;if(!(u>0))return;var per=Math.floor(c.per());if(!(per>0))return;
-  delete q[c.id];if(!gw(q))return;
-  try{var n=Math.floor(u*per);if(n>0){c.give(n);note('🎁 Подарок от друзей: +'+(c.fmt||fnum)(n)+' '+c.icon+' ('+c.name+')')}}
+  var tg=q['~'+c.id],pre=tg==='daily'?'🎯 Награда за задания: +':tg==='mix'?'🎁 Подарок: +':'🎁 Подарок от друзей: +';
+  delete q[c.id];delete q['~'+c.id];if(!gw(q))return;
+  try{var n=Math.floor(u*per);if(n>0){c.give(n);note(pre+(c.fmt||fnum)(n)+' '+c.icon+' ('+c.name+')')}}
   catch(e){if(window.console)console.error('Igro.gift:',e&&e.message)}} // назад в очередь не возвращаем: give() мог уже частично начислить, лучше потерять подарок, чем выдавать его повторно
 function later(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):setTimeout(f,0)} // подарок выдаём, когда страница игры дочитана и все её переменные созданы
 function shut(){var o=document.getElementById('igw');if(o)o.remove();cur=null}
@@ -40,7 +43,8 @@ var Igro=window.Igro={
   spend:function(n){var p=load();if(!(n>0)||p.bal<n)return false;p.bal-=n;if(!wr(p))return false;fire();return true},
   on:function(f){L.push(f)},
   game:function(c){G[c.id]=c;later(function(){take(c)})},
-  gift:function(id,u){if(!/^[a-z]{2,12}$/.test(String(id))||!(u>0)||u>1000)return false;var q=gq();q[id]=(+q[id]||0)+u;return gw(q)},
+  gift:function(id,u,tag){if(!/^[a-z]{2,12}$/.test(String(id))||!(u>0)||u>1000)return false;var q=gq(),t=tag==='daily'?'daily':'fr',o=(+q[id]>0)?q['~'+id]:'';q[id]=(+q[id]||0)+u;q['~'+id]=(o&&o!==t)?'mix':t;return gw(q)},
+  flush:function(id){var c=G[id];if(c)take(c)},
   bonus:function(n,nonce){var p=load();if(!(n>0)||n>1000||!nonce||p.used.indexOf(nonce)>=0)return false;p.used.push(nonce);p.bal+=n;if(!wr(p))return false;fire();return true},
   open:function(id){var c=G[id];if(!c)return;shut();
     if(!document.getElementById('igw-css')){var st=document.createElement('style');st.id='igw-css';st.textContent=CSS;document.head.appendChild(st)}

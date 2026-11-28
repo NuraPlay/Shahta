@@ -121,7 +121,7 @@ h1{font-size:22px;margin:4px 0 10px}
   </section>
 </div>
 <div class="ov" id="ov" hidden><div class="cm" role="dialog" aria-modal="true"><h2 id="ovt"></h2><p id="ovp"></p><div id="ovs"></div><button class="btn" id="ovb"></button><button class="btn ghost" id="ovb2">Закрыть</button></div></div>
-<script src="wallet.js"></script><script src="invite.js"></script>
+<script src="wallet.js"></script><script src="invite.js"></script><script src="daily.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const KEY='spot_v1';
@@ -203,7 +203,7 @@ function tap(e,id){
 function ov(t,p,s,b1,f1,b2){$('ovt').textContent=t;$('ovp').textContent=p;$('ovs').textContent=s;$('ovb').textContent=b1;$('ovb').onclick=f1;$('ovb2').onclick=()=>{$('ov').hidden=true};$('ovb2').hidden=!b2;$('ov').hidden=false}
 function win(){
   L.over=true;const st=L.mist===0?3:L.mist===1?2:1;
-  V.stars[L.n]=Math.max(V.stars[L.n]||0,st);V.max=Math.max(V.max,L.n+1);if(V.hints<9)V.hints++;save();sfx.win();
+  V.stars[L.n]=Math.max(V.stars[L.n]||0,st);V.max=Math.max(V.max,L.n+1);if(V.hints<9)V.hints++;save();sfx.win();window.Daily&&Daily.ev('spot.win',1);
   setTimeout(()=>ov('Уровень '+L.n+' пройден!','Ошибок: '+L.mist+'. Ты получил ещё одну подсказку.','⭐'.repeat(st)+'☆'.repeat(3-st),'Следующий уровень',()=>start(L.n+1),true),500)}
 function lose(){L.over=true;setTimeout(()=>ov('Сердца закончились','Не страшно, попробуй этот уровень ещё раз.','💔','Повторить',()=>start(L.n),false),400)}
 function render(){

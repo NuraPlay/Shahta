@@ -239,7 +239,7 @@ details.pcard summary{cursor:pointer;font-weight:600;font-size:15px}
   </section>
 </div>
 <div id="toast" role="status"></div>
-<script src="wallet.js"></script><script src="invite.js"></script>
+<script src="wallet.js"></script><script src="invite.js"></script><script src="daily.js"></script>
 <script>
 const KEY='mine_v1';
 const W=[{n:'Шахтёр',b:15,r:.4},{n:'Бур',b:150,r:3},{n:'Вагонетка',b:1800,r:18},{n:'Экскаватор',b:24000,r:110},{n:'Лифт в глубину',b:360000,r:700},{n:'Плазменный бур',b:5.5e6,r:4500},{n:'Подземный завод',b:9e7,r:30000},{n:'Кристальный реактор',b:1.6e9,r:210000},{n:'Центр ядра',b:3e10,r:1.5e6},{n:'Портал недр',b:7e11,r:1.1e7}];
@@ -415,13 +415,13 @@ const list=$('list');
 list.innerHTML='<div class="row" data-i="k"><div class="inf"><b>Кирка</b><span></span></div><button class="buy"></button></div>'+
 W.map((w,i)=>'<div class="row" data-i="'+i+'"><div class="inf"><b>'+w.n+'</b><span></span></div><button class="buy"></button></div>').join('');
 list.addEventListener('click',e=>{const b=e.target.closest('.buy');if(!b)return;const i=b.parentNode.dataset.i;
-  if(i==='k'){const c=kCost();if(S.coins>=c){S.coins-=c;S.k++;sfx.buy();S.buys=(S.buys||0)+1;flyCoins(b)}}
-  else{const c=wCost(+i);if(S.coins>=c){S.coins-=c;S.w[+i]++;sfx.buy();S.buys=(S.buys||0)+1;flyCoins(b)}}
+  if(i==='k'){const c=kCost();if(S.coins>=c){S.coins-=c;S.k++;sfx.buy();S.buys=(S.buys||0)+1;window.Daily&&Daily.ev('mine.buy',1);flyCoins(b)}}
+  else{const c=wCost(+i);if(S.coins>=c){S.coins-=c;S.w[+i]++;sfx.buy();S.buys=(S.buys||0)+1;window.Daily&&Daily.ev('mine.buy',1);flyCoins(b)}}
   render()});
 
 // клик по породе
 $('rock').addEventListener('click',e=>{
-  const p=clickPow();gain(p);sfx.hit();S.clicks=(S.clicks||0)+1;
+  const p=clickPow();gain(p);sfx.hit();S.clicks=(S.clicks||0)+1;window.Daily&&Daily.ev('mine.click',1);
   if(navigator.vibrate)navigator.vibrate(12);
   const st=$('stage'),r=st.getBoundingClientRect();
   const x=e.detail===0?r.width/2:e.clientX-r.left, y=e.detail===0?r.height/2:e.clientY-r.top;
