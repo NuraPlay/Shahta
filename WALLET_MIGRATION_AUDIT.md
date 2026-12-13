@@ -57,3 +57,20 @@ A safe transition needs an explicit, one-time migration binding between the auth
 ## Safe scope of current Player Core v1
 
 Anonymous profiles, recovery codes, and cloud game saves are implemented separately. They do not yet migrate wallet balances, purchases, gifts, daily rewards, referral payouts, or ranking identities. This separation is intentional and must remain explicit in product copy until the wallet migration is complete.
+
+
+## Server wallet API prototype (not yet wired into the browser wallet)
+
+Added `api/wallet.js` on the feature branch:
+- Authenticates through the existing HttpOnly `igro_player_v1` session; never trusts a client-supplied player UUID.
+- `POST /api/wallet?a=me`: reads the server ledger balance.
+- `POST /api/wallet?a=redeem`: verifies the existing ORDA ECDSA P-256 / SHA-256 code on the server, then atomically binds the legacy ID to the current player, consumes the signed nonce globally, credits the balance, and writes the ledger record in one Redis Lua operation.
+- `POST /api/wallet?a=spend`: atomically checks funds, debits the balance, records the operation ID, and makes retries idempotent.
+- Donation public key can be overridden by `DONATION_PUBLIC_KEY`; the currently published public key is used as a fallback. No private signing key is stored or required by the server.
+- Redemption is rate-limited per authenticated profile.
+
+Important rollout boundary:
+- Existing `wallet.js`, `donate.html`, `daily.js`, and `invite.js` are deliberately unchanged. The existing browser wallet is still the live UI and this new API is not yet connected to it.
+- This endpoint does not import local balances, purchases, gifts, streaks, or referral rewards. It does not enable automatic payments.
+- The first successful signed-code redemption binds that legacy wallet ID to one player profile. If a code is lost, already redeemed, or the legacy ID was previously bound, support/recovery policy is needed; do not bypass the binding.
+- Redis Lua atomicity is implemented in the endpoint, but runtime tests against an isolated Redis namespace are still required before enabling the browser integration or deploying to Production.
