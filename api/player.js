@@ -82,6 +82,25 @@ function parseBody(req) {
   return {};
 }
 
+function safeSaveValue(value, depth) {
+  if (depth > 12) return false;
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return true;
+  if (typeof value === 'number') return Number.isFinite(value);
+  if (Array.isArray(value)) {
+    if (value.length > 5000) return false;
+    return value.every(function (item) { return safeSaveValue(item, depth + 1); });
+  }
+  if (typeof value !== 'object') return false;
+  const proto = Object.getPrototypeOf(value);
+  if (proto !== Object.prototype && proto !== null) return false;
+  const keys = Object.keys(value);
+  if (keys.length > 1000) return false;
+  return keys.every(function (key) {
+    return key !== '__proto__' && key !== 'prototype' && key !== 'constructor' &&
+      safeSaveValue(value[key], depth + 1);
+  });
+}
+
 function safeProfile(values) {
   if (!values || !values[0]) return null;
   return {
@@ -245,6 +264,14 @@ module.exports = async function handler(req, res) {
       const key = String(body.key || '');
       const allowed = ['mine_v1', 'farm_v1', 'orda_v1', 'spot_v1', 'quiz_seen2', 'quiz_name'];
       if (!allowed.includes(key)) return send(res, 400, { ok: false, error: 'save_key_not_allowed' });
+      if (key === 'quiz_name') {
+        if (typeof body.value !== 'string' || body.value.length > 60) {
+          return send(res, 400, { ok: false, error: 'invalid_save_data' });
+        }
+      } else if (!body.value || typeof body.value !== 'object' || Array.isArray(body.value) ||
+          !safeSaveValue(body.value, 0)) {
+        return send(res, 400, { ok: false, error: 'invalid_save_data' });
+      }
       let value;
       try { value = JSON.stringify(body.value); } catch (_) {
         return send(res, 400, { ok: false, error: 'invalid_save_data' });
