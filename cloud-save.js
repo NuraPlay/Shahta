@@ -5,6 +5,8 @@
   'use strict';
   if (window.IgroCloudSave) return;
 
+  var resolveReady;
+  window.IgroCloudReady = new Promise(function (resolve) { resolveReady = resolve; });
   var PAGE_KEYS = {
     'mine.html': ['mine_v1'],
     'farm.html': ['farm_v1'],
@@ -14,7 +16,7 @@
   };
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var keys = PAGE_KEYS[page] || [];
-  if (!keys.length || !window.Player) return;
+  if (!keys.length || !window.Player) { resolveReady(); return; }
 
   var META = 'igro_cloud_dirty_v1';
   var rawSet = Storage.prototype.setItem;
@@ -142,9 +144,11 @@
         return;
       }
       finish();
+      resolveReady();
       if (readDirty().length) schedule();
     } catch (_) {
       finish();
+      resolveReady();
       // Local progress remains playable. A future visit retries cloud sync.
     }
   })();
