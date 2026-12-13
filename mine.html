@@ -240,7 +240,8 @@ details.pcard summary{cursor:pointer;font-weight:600;font-size:15px}
 </div>
 <div id="toast" role="status"></div>
 <script src="wallet.js"></script><script src="invite.js"></script><script src="daily.js"></script><script src="player.js"></script><script src="cloud-save.js"></script>
-<script>
+<script>window.IgroCloudReady.then(function(){
+
 const KEY='mine_v1';
 const W=[{n:'Шахтёр',b:15,r:.4},{n:'Бур',b:150,r:3},{n:'Вагонетка',b:1800,r:18},{n:'Экскаватор',b:24000,r:110},{n:'Лифт в глубину',b:360000,r:700},{n:'Плазменный бур',b:5.5e6,r:4500},{n:'Подземный завод',b:9e7,r:30000},{n:'Кристальный реактор',b:1.6e9,r:210000},{n:'Центр ядра',b:3e10,r:1.5e6},{n:'Портал недр',b:7e11,r:1.1e7}];
 const ST=[{d:0,n:'Глина',c:'#a5764f'},{d:50,n:'Известняк',c:'#b9b2a0'},{d:200,n:'Гранит',c:'#8d8a94'},{d:600,n:'Кварц',c:'#9fb4cc'},{d:1500,n:'Базальт',c:'#566070'},{d:4000,n:'Магма',c:'#b4472f'},{d:9000,n:'Мантия',c:'#d35400'},{d:20000,n:'Ядро Земли',c:'#e1b12c'}];
@@ -569,6 +570,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(e
 draw();
 })();
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(AC)AC.suspend()}else{tick();if(AC)AC.resume()}});
-</script>
+
+});</script>
 </body>
 </html>
