@@ -169,7 +169,8 @@ input.code{text-transform:uppercase;letter-spacing:4px;text-align:center;font-we
   </section>
 </div>
 <script src="quiz-data.js"></script><script src="player.js"></script><script src="cloud-save.js"></script>
-<script>
+<script>window.IgroCloudReady.then(function(){
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PREF='igroteka-',ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -402,6 +403,7 @@ const room=normCode(new URLSearchParams(location.search).get('room'));
 if(room){$('code').value=room;msg('Тебя пригласили в комнату '+room+'. Введи имя и нажми «Войти».')}
 addEventListener('pagehide',()=>{try{peer&&peer.destroy()}catch(e){}});
 show('menu');
-</script>
+
+});</script>
 </body>
 </html>
