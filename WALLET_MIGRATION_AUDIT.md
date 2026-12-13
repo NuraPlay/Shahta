@@ -74,3 +74,28 @@ Important rollout boundary:
 - This endpoint does not import local balances, purchases, gifts, streaks, or referral rewards. It does not enable automatic payments.
 - The first successful signed-code redemption binds that legacy wallet ID to one player profile. If a code is lost, already redeemed, or the legacy ID was previously bound, support/recovery policy is needed; do not bypass the binding.
 - Redis Lua atomicity is implemented in the endpoint, but runtime tests against an isolated Redis namespace are still required before enabling the browser integration or deploying to Production.
+
+
+## Integration review: blockers before switching the live wallet
+
+The first server API prototype is a backend primitive, not yet a safe replacement for the existing wallet UI. Source review found these concrete integration constraints:
+
+1. **A debit and a game reward are currently separate operations.** The old exchange flow calls Igro.spend() and then invokes the game's give() callback. Moving only the debit to /api/wallet?a=spend would create a failure window: the server could debit successfully while the game callback fails, or a retry could grant the game currency twice. The future exchange API must validate the game/currency allowlist and record the debit plus a durable, uniquely identified game-credit instruction. The client must acknowledge/apply that instruction idempotently; it must not treat a repeated debit response as a fresh reward.
+2. **Spend retries need strict client semantics.** The Lua spend script returns status 2 for a repeated request ID. The API reports duplicate: true and the current balance. A caller must never execute the game give() callback again for a duplicate response. The eventual SDK should expose the duplicate state and have a durable request ID per purchase attempt.
+3. **Daily events are not proof.** Daily.ev(key, n) is called from browser game code and its progress is stored in igro_dq. A malicious client can call those functions directly or edit storage. Do not create a server endpoint that accepts {taskId, amount, reward} from the browser and pays server wallet value. Each task needs a server-verifiable event/proof or a deliberately capped, abuse-resistant server policy before it can pay server wallet value.
+4. **Referral claim and reward are split.** The referral API can mark a step as claimed while the browser separately applies gifts/crystals. A lost response or modified browser state can leave claim state and reward state inconsistent. The future claim must atomically claim the referral step and write wallet ledger entries, with an idempotent response that can safely be replayed.
+5. **Gift delivery is currently local and destructive-first.** wallet.js removes a queued gift before calling the game callback. That avoids duplicate issuance but can lose a gift if the callback throws. Server gifts need a durable pending/acknowledged state and an idempotent game-credit receipt; do not copy the current queue algorithm to the server.
+6. **Legacy balance import remains unresolved.** The old balance and used-nonce list are browser-controlled. Do not import them automatically or treat a public legacy ID as ownership proof. Signed donation-code redemption is the only currently designed proof path for adding value to the new server wallet.
+
+### Minimum acceptance tests before browser integration
+
+- Valid signed donation code credits exactly once; the same code replayed from the same or another player never credits again.
+- Invalid signature, malformed code, wrong legacy ID, expired/foreign session, and a legacy ID already bound to another profile are rejected without balance changes.
+- Two concurrent redeems of one nonce result in exactly one credit and one ledger entry.
+- Two concurrent spends cannot overspend; insufficient funds leave balance and ledger unchanged.
+- Retrying a spend with the same request ID does not debit again and is explicitly reported as a duplicate; the client does not grant game currency a second time.
+- A different request ID performs a distinct spend only when sufficient funds remain.
+- Wallet balance and ledger remain consistent after simulated Redis/network failures and client retries.
+- All tests run in an isolated Redis namespace/database, never against production player data.
+
+**Current status:** no live wallet UI integration, no local-balance import, no daily/referral payout migration, no production deployment. The Preview build only confirms that Vercel can build the branch; it does not prove the Redis Lua/runtime behavior above.
