@@ -6,7 +6,7 @@ This branch adds an anonymous player identity and an opt-in migration path for e
 
 - `api/player.js` — Vercel API for profile, recovery and allowlisted cloud saves.
 - `player.js` — browser client; session credentials remain in an HttpOnly cookie.
-- `cloud-save.js` — background sync bootstrap and debounced save queue.
+- `cloud-save.js` — cloud sync bootstrap, offline queue and readiness gate; each game waits for the initial cloud restore before its game logic starts.
 - `mine.html`, `farm.html`, `orda.html`, `spot.html` — sync the existing game save key.
 - `quiz.html` — syncs the local quiz name and seen-question history. Live quiz rooms remain peer-to-peer and are not stored as player progress.
 
@@ -53,7 +53,8 @@ Recovery codes are shown once and stored only as SHA-256 hashes. Restore attempt
 ## Important limitations before production
 
 - This is still a draft branch. Production `main` is untouched.
-- Runtime API and two-device restore tests must pass on Preview before merging.
+- Static Preview checks returned the five game pages and profile page successfully; all five game pages include the cloud client and readiness gate.
+- Runtime POST API tests and two-device restore tests must pass on Preview before merging. They have not been run because the Preview shares configured Redis resources and creating a test profile would write real data.
 - Cloud sync currently uses last-write-wins per save key; it is not a conflict-free merge for simultaneous play on multiple devices.
 - XP/levels are profile fields but no XP-awarding system is connected yet.
 - Wallet, daily rewards, referrals and rankings are not yet migrated to authoritative server ledgers.
