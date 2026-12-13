@@ -58,6 +58,12 @@
     restore: async function (code) {
       return (await request('restore', { code: code })).profile;
     },
+    loadSaves: async function () {
+      return (await request('saves')).saves || {};
+    },
+    save: async function (key, value) {
+      return await request('save', { key: key, value: value });
+    },
     logout: async function () {
       await request('logout');
       current = null;
