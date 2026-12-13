@@ -226,6 +226,37 @@ module.exports = async function handler(req, res) {
       return send(res, 200, { ok: true, recoveryCode: code, profile });
     }
 
+    if (action === 'saves') {
+      const rows = await redis('HGETALL', 'player:v1:saves:' + profile.id);
+      const saves = {};
+      if (Array.isArray(rows)) {
+        for (let i = 0; i < rows.length; i += 2) {
+          const key = rows[i];
+          if (!['mine_v1', 'farm_v1', 'orda_v1', 'spot_v1', 'quiz_seen2', 'quiz_name'].includes(key)) continue;
+          try {
+            saves[key] = JSON.parse(rows[i + 1]);
+          } catch (_) {}
+        }
+      }
+      return send(res, 200, { ok: true, saves });
+    }
+
+    if (action === 'save') {
+      const key = String(body.key || '');
+      const allowed = ['mine_v1', 'farm_v1', 'orda_v1', 'spot_v1', 'quiz_seen2', 'quiz_name'];
+      if (!allowed.includes(key)) return send(res, 400, { ok: false, error: 'save_key_not_allowed' });
+      let value;
+      try { value = JSON.stringify(body.value); } catch (_) {
+        return send(res, 400, { ok: false, error: 'invalid_save_data' });
+      }
+      if (typeof value !== 'string' || value.length > 65536) {
+        return send(res, 413, { ok: false, error: 'save_too_large' });
+      }
+      const now = Date.now();
+      await redis('HSET', 'player:v1:saves:' + profile.id, key, value, key + ':updatedAt', String(now));
+      return send(res, 200, { ok: true, key, updatedAt: now });
+    }
+
     if (action === 'logout') {
       const token = cookieValue(req);
       if (token) await redis('DEL', SESSION_PREFIX + hash(token));
