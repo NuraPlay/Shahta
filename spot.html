@@ -122,7 +122,8 @@ h1{font-size:22px;margin:4px 0 10px}
 </div>
 <div class="ov" id="ov" hidden><div class="cm" role="dialog" aria-modal="true"><h2 id="ovt"></h2><p id="ovp"></p><div id="ovs"></div><button class="btn" id="ovb"></button><button class="btn ghost" id="ovb2">Закрыть</button></div></div>
 <script src="wallet.js"></script><script src="invite.js"></script><script src="daily.js"></script><script src="player.js"></script><script src="cloud-save.js"></script>
-<script>
+<script>window.IgroCloudReady.then(function(){
+
 const $=id=>document.getElementById(id);
 const KEY='spot_v1';
 let V={cur:1,max:1,stars:{},hints:5,snd:true};
@@ -224,6 +225,7 @@ $('hint').onclick=()=>{
   const i=rest[Math.floor(Math.random()*rest.length)];V.hints--;save();ring(i,'hint');sfx.hint();
   setTimeout(()=>document.querySelectorAll('.ring.hint[data-i="'+i+'"]').forEach(e=>e.remove()),2500);render()};
 start(Math.min(V.cur,V.max));
-</script>
+
+});</script>
 </body>
 </html>
