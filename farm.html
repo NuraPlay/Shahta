@@ -97,7 +97,8 @@ input{font:inherit;width:100%;padding:10px;border-radius:12px;border:1.5px solid
 </div>
 <div id="toast" role="status"></div>
 <script src="wallet.js"></script><script src="invite.js"></script><script src="daily.js"></script><script src="player.js"></script><script src="cloud-save.js"></script>
-<script>
+<script>window.IgroCloudReady.then(function(){
+
 'use strict';
 const $=id=>document.getElementById(id),KEY='farm_v1',IDR=/^[A-Z0-9]{4}-[A-Z0-9]{4}$/;
 const CR=[['🥕','Морковь',15,5,2,1],['🌽','Кукуруза',45,16,6,2],['🍅','Томаты',120,48,18,3],['🍓','Клубника',300,130,48,5],['🎃','Тыква',900,420,150,7],['🍇','Виноград',2700,1500,520,10]]; // знак, имя, секунды роста, цена, семена, уровень
@@ -199,6 +200,7 @@ if(window.Igro){Igro.game({id:'farm',name:'Ферма',icon:'🪙',unit:'мон�
 (function(){const q=new URLSearchParams(location.search).get('ref');if(q&&IDR.test(q)&&q!==myId()&&!S.ref){S.ref=q;S.coins+=300;save();setTimeout(()=>toast('🎁 Тебя пригласил друг! +300 монет'),600)}if(q)try{history.replaceState(null,'',location.pathname)}catch(e){}})();
 render();setInterval(()=>{if(tab!=='rk'&&sg()!==sig)render();else upd();maybeJoin();maybeRank()},1000);setInterval(save,5000);
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
-</script>
+
+});</script>
 </body>
 </html>
