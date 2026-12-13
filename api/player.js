@@ -101,7 +101,7 @@ async function readProfile(id) {
   return safeProfile(values);
 }
 
-async function sessionPlayer(req) {
+async function sessionPlayer(req, res) {
   const token = cookieValue(req);
   if (!/^[A-Za-z0-9_-]{40,80}$/.test(token)) return null;
   const sessionKey = SESSION_PREFIX + hash(token);
@@ -110,6 +110,7 @@ async function sessionPlayer(req) {
   const profile = await readProfile(id);
   if (!profile) return null;
   await redis('EXPIRE', sessionKey, SESSION_TTL);
+  setSessionCookie(res, token); // keep browser cookie and Redis session on the same sliding 30-day expiry
   return profile;
 }
 
@@ -168,7 +169,7 @@ module.exports = async function handler(req, res) {
       return send(res, 200, { ok: true, profile });
     }
 
-    let profile = await sessionPlayer(req);
+    let profile = await sessionPlayer(req, res);
 
     if (action === 'init') {
       if (profile) return send(res, 200, { ok: true, created: false, profile });
