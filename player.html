@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Профиль игрока — Игротека</title>
+<meta name="description" content="Твой единый профиль игрока в Игротеке. Создай анонимный профиль без регистрации и сохрани код восстановления.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#f3f5fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0c18" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--pl-bg:#e6ebf1;--pl-card:#fff;--pl-ink:#1d2430;--pl-mute:#5d6878;--pl-line:#d3d9e2;--pl-accent:#0b7a5b}
+@media(prefers-color-scheme:dark){:root{--pl-bg:#161a23;--pl-card:#212735;--pl-ink:#e8ecf3;--pl-mute:#9aa5b6;--pl-line:#303849;--pl-accent:#3dd6a8}}
+.pl-main{max-width:720px;margin:0 auto;padding:24px 16px 52px;color:var(--pl-ink)}
+.pl-main h1{font-size:clamp(26px,5vw,34px);line-height:1.2;margin:16px 0 8px}
+.pl-lead{font-size:17px;color:var(--pl-mute);margin:0 0 20px}
+.pl-card{background:var(--pl-card);border:1.5px solid var(--pl-line);border-radius:18px;padding:16px;margin:14px 0}
+.pl-card h2{font-size:20px;margin:0 0 10px}
+.pl-muted{color:var(--pl-mute);font-size:14px}
+.pl-status{padding:11px 13px;border-radius:12px;background:var(--pl-bg);margin:12px 0;font-size:14px}
+.pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.pl-stat{padding:12px;border-radius:12px;background:var(--pl-bg);min-width:0}
+.pl-stat b{display:block;font-size:18px;overflow-wrap:anywhere}
+.pl-stat span{font-size:13px;color:var(--pl-mute)}
+.pl-field{display:block;width:100%;font:inherit;padding:12px;border:1.5px solid var(--pl-line);border-radius:12px;background:var(--pl-bg);color:var(--pl-ink);margin:8px 0}
+.pl-btn{font:600 15px system-ui,sans-serif;min-height:44px;padding:10px 15px;border-radius:12px;border:1.5px solid var(--pl-line);background:var(--pl-card);color:var(--pl-ink);cursor:pointer}
+.pl-btn.primary{background:var(--pl-accent);border-color:var(--pl-accent);color:#fff}
+.pl-btn:disabled{opacity:.55;cursor:wait}
+.pl-row{display:flex;gap:8px;flex-wrap:wrap}
+.pl-code{font:700 19px ui-monospace,monospace;letter-spacing:1px;overflow-wrap:anywhere;padding:14px;border-radius:12px;background:var(--pl-bg);margin:10px 0}
+.pl-warning{border-left:4px solid #d08b28;padding:9px 12px;background:var(--pl-bg);border-radius:8px;font-size:14px}
+@media(max-width:460px){.pl-grid{grid-template-columns:1fr}.pl-row .pl-btn{width:100%}}
+</style>
+<script src="/site.js" defer></script>
+<script src="/player.js" defer></script>
+<script src="/player-page.js" defer></script>
+</head>
+<body class="ig ig-doc">
+<main class="pl-main">
+<a class="back" href="/">← На главную</a>
+<h1>👤 Профиль игрока</h1>
+<p class="pl-lead">Твой единый профиль Игротеки. Без регистрации, пароля и лишних формальностей.</p>
+
+<div class="pl-status" id="pl-status" role="status" aria-live="polite">Создаём твой профиль…</div>
+
+<section class="pl-card" id="pl-profile" hidden>
+  <h2>Твой профиль</h2>
+  <div class="pl-grid">
+    <div class="pl-stat"><b id="pl-name">—</b><span>Никнейм</span></div>
+    <div class="pl-stat"><b id="pl-level">1</b><span>Общий уровень · пока базовый</span></div>
+    <div class="pl-stat"><b id="pl-id">—</b><span>Уникальный ID</span></div>
+    <div class="pl-stat"><b id="pl-xp">0</b><span>Опыт · подключим позже</span></div>
+  </div>
+  <form id="pl-name-form">
+    <label for="pl-name-input"><b>Изменить никнейм</b></label>
+    <input class="pl-field" id="pl-name-input" name="nickname" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Твой никнейм" required>
+    <button class="pl-btn primary" type="submit">Сохранить никнейм</button>
+  </form>
+</section>
+
+<section class="pl-card" id="pl-recovery" hidden>
+  <h2>Перенос профиля на другое устройство</h2>
+  <p class="pl-muted">Создай код восстановления. На другом устройстве открой эту страницу и введи его — профиль будет восстановлен.</p>
+  <p class="pl-warning">Код — это ключ от профиля. Не отправляй его посторонним. Мы показываем его только при создании и не можем посмотреть его вместо тебя.</p>
+  <div class="pl-row" style="margin-top:12px"><button class="pl-btn primary" id="pl-create-code" type="button">Создать код восстановления</button></div>
+  <div id="pl-code-result" hidden>
+    <div class="pl-code" id="pl-code" aria-label="Код восстановления"></div>
+    <div class="pl-row"><button class="pl-btn" id="pl-copy-code" type="button">Копировать код</button></div>
+    <p class="pl-muted" style="margin-top:8px">Сохрани код в надёжном месте. При создании нового кода предыдущий перестанет работать.</p>
+  </div>
+</section>
+
+<section class="pl-card">
+  <h2>Уже есть код восстановления?</h2>
+  <p class="pl-muted">Введи код, сохранённый на другом устройстве. Текущий профиль на этом устройстве будет заменён восстановленным.</p>
+  <form id="pl-restore-form">
+    <label for="pl-restore-code"><b>Код восстановления</b></label>
+    <input class="pl-field" id="pl-restore-code" name="code" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX" required>
+    <button class="pl-btn primary" type="submit">Восстановить профиль</button>
+  </form>
+</section>
+<p class="pl-muted">Пять игр подключены к облачным сохранениям прогресса. Кристаллы, покупки, ежедневные награды, приглашения и рейтинги пока продолжают работать по прежним правилам и не переносятся между устройствами до отдельной безопасной миграции.</p>
+</main>
+</body>
+</html>
