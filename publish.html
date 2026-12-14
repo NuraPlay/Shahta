@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Добавить игру — Игротека</title>
+<meta name="description" content="Бесплатно предложи свою HTML5-игру для публикации в Игротеке. Игры проходят проверку перед появлением в каталоге.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://shahta-peach.vercel.app/publish.html">
+<link rel="stylesheet" href="/site.css"><script src="/site.js" defer></script>
+<style>
+.publish{max-width:760px;margin:26px auto 50px;padding:clamp(18px,4vw,34px);background:var(--glass);border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh)}
+.publish h1{font-size:clamp(25px,5vw,38px);line-height:1.15}.publish label{display:block;font-weight:600;margin:15px 0 7px}
+.publish input,.publish textarea,.publish select{box-sizing:border-box;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.publish textarea{min-height:112px;resize:vertical}.publish .hint{font-size:13px;color:var(--mute);line-height:1.55}
+.publish .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.publish .grid{grid-template-columns:1fr}}
+.publish .notice{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--glass);line-height:1.6}
+#status{margin-top:14px;font-weight:600;line-height:1.5}.publish button{cursor:pointer}
+</style>
+</head>
+<body class="ig ig-doc">
+<main class="publish">
+<p class="crumbs"><a href="/">Главная</a> · Для разработчиков</p>
+<span class="eyebrow">🧑‍💻 Разработчикам · публикация бесплатная</span>
+<h1>Покажи свою игру всему миру</h1>
+<p class="lead">Создал браузерную игру? Предложи её Игротеке. Мы бесплатно рассмотрим заявку, проверим игру и свяжемся с тобой.</p>
+<div class="notice"><b>Как подать игру сейчас</b><br>Размести HTML5-игру на GitHub Pages, itch.io или другом хостинге и вставь прямую ссылку на страницу игры. Не отправляй архивы, исполняемые файлы или ссылки на скачивание. Прямая загрузка ZIP появится после подключения отдельного хранилища и безопасного конвейера публикации.</div>
+<form id="game-form">
+<label for="game-name">Название игры *</label><input id="game-name" name="name" maxlength="60" required placeholder="Например, Космический рейнджер">
+<div class="grid">
+<div><label for="author">Имя или ник автора *</label><input id="author" name="author" maxlength="40" required placeholder="Твой ник"></div>
+<div><label for="category">Категория *</label><select id="category" name="category" required><option value="">Выбери категорию</option><option>Экшен</option><option>Аркада</option><option>Головоломка</option><option>Кликер</option><option>Симулятор</option><option>Гонки</option><option>Стратегия</option><option>Другое</option></select></div>
+</div>
+<label for="game-url">Ссылка на игру *</label><input id="game-url" name="gameUrl" type="url" maxlength="500" required placeholder="https://...">
+<p class="hint">Нужна ссылка, по которой игра открывается и запускается в браузере без скачивания.</p>
+<label for="description">Описание и правила *</label><textarea id="description" name="description" maxlength="1200" required placeholder="Что нужно делать в игре? Чем она интересна? Как управлять?"></textarea>
+<label for="contact">Контакт для связи (Telegram или email) *</label><input id="contact" name="contact" maxlength="120" required placeholder="@username или name@example.com">
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input style="width:auto;margin-top:4px" type="checkbox" required> Я являюсь автором игры или имею право её публиковать. Игра не содержит вредоносного кода, незаконного контента и чужих материалов без разрешения.</label>
+<p class="hint">Отправляя заявку, ты соглашаешься, что мы используем указанные данные только для рассмотрения публикации и связи с тобой. Заявка не означает автоматическую публикацию.</p>
+<button class="btn big" id="submit" type="submit">Отправить игру на проверку</button>
+<div id="status" role="status" aria-live="polite"></div>
+</form>
+<section class="about">
+<div class="pn"><h2>Что получает автор</h2><p>Бесплатную страницу игры в каталоге, имя автора, ссылку на твой проект и возможность привести свою аудиторию.</p></div>
+<div class="pn"><h2>Как проходит проверка</h2><p>Мы проверяем запуск, мобильную работу, авторские права, безопасность и соответствие правилам сайта. До одобрения игра не появляется в общем каталоге.</p></div>
+</section>
+<p class="hint"><a href="/privacy.html">Политика конфиденциальности</a> · <a href="/">Вернуться в Игротеку</a></p>
+</main>
+<script>
+(function(){
+const form=document.getElementById('game-form'),status=document.getElementById('status'),button=document.getElementById('submit');
+form.addEventListener('submit',async function(e){
+e.preventDefault();status.textContent='Отправляем заявку…';button.disabled=true;
+const data=Object.fromEntries(new FormData(form).entries());
+try{
+const response=await fetch('/api/submissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+const result=await response.json();
+if(!response.ok||!result.ok)throw new Error(result.error==='rate_limited'?'Слишком много заявок. Попробуй позже.':result.error==='database_unavailable'?'Сервис временно недоступен. Попробуй позже.':'Не удалось отправить заявку.');
+form.reset();status.textContent='Заявка №'+result.id+' принята! Мы проверим игру и свяжемся с тобой.';
+}catch(err){status.textContent=err.message||'Ошибка отправки. Попробуй позже.';}
+finally{button.disabled=false;}
+});
+})();
+</script>
+</body></html>
