@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin-games.html
 Disallow: /news.txt
 Disallow: /make_news.py
 
