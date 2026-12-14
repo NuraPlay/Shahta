@@ -43,7 +43,7 @@ module.exports=async function(req,res){
       await redis('LPUSH',PREFIX+'published_order',id);
       return send(res,200,{ok:true,status:'published',id});
     }
-    await redis('HSET',PREFIX+'rejected',id,JSON.stringify({...item,status:'rejected',reviewedAt:new Date().toISOString()}));
+    // Rejected submissions are removed without retaining the author's contact details.
     await redis('LREM',PREFIX+'queue',1,raw);
     return send(res,200,{ok:true,status:'rejected',id});
   }catch(error){
