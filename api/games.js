@@ -1,5 +1,5 @@
 'use strict';
-const REDIS_URL=(process.env.UPSTASH_REDIS_REST_URL||process.env.KV_REST_API_URL||'').replace(/\\/+$/,'');
+const REDIS_URL=(process.env.UPSTASH_REDIS_REST_URL||process.env.KV_REST_API_URL||'').replace(/\/+$/,'');
 const REDIS_TOKEN=process.env.UPSTASH_REDIS_REST_TOKEN||process.env.KV_REST_API_TOKEN;
 module.exports=async function(req,res){
   res.setHeader('Cache-Control','public, s-maxage=60, stale-while-revalidate=300');
