@@ -1,6 +1,6 @@
 'use strict';
 const crypto = require('crypto');
-const REDIS_URL = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '').replace(/\\/+$/, '');
+const REDIS_URL = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '').replace(/\/+$/, '');
 const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 const PREFIX = 'igro:submissions:v1:';
 async function redis(...command) {
@@ -21,7 +21,7 @@ module.exports=async function(req,res){
   if(req.method==='OPTIONS'){res.setHeader('Allow','GET, POST, OPTIONS');return res.status(204).end();}
   if(!['GET','POST'].includes(req.method)){res.setHeader('Allow','GET, POST, OPTIONS');return send(res,405,{ok:false,error:'method_not_allowed'});}
   const expected=process.env.IGRO_ADMIN_TOKEN;
-  const auth=String(req.headers.authorization||'').replace(/^Bearer\\s+/i,'');
+  const auth=String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');
   if(!expected || !constantEqual(auth,expected)) return send(res,401,{ok:false,error:'unauthorized'});
   try{
     if(req.method==='GET'){
